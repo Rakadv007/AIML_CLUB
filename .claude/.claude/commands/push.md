@@ -1,0 +1,1 @@
+Stage all changes, commit them with a concise message describing what changed, and push to origin main.
