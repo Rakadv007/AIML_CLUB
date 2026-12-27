@@ -195,6 +195,7 @@ footer>.shell{padding-block:4rem 2.5rem}.fg{padding-block:0 3.5rem}
 .vis{grid-template-columns:1fr 1.15fr;gap:5rem}.vis .g>svg{width:78%}.vis .vr{order:0;gap:2.25rem}.vis .say{font-size:2.25rem;line-height:1.25}
 .wf>div{position:sticky;top:3rem;align-self:start}.steps h3{font-size:1.5rem}}
 @media(min-width:1024px) and (max-width:1040px){#site .top .brand{font-size:1.2rem;margin-right:0}}
+.steps{counter-reset:s}.steps li{counter-increment:s;position:relative;padding-left:2.75rem}.steps li::before{content:counter(s) ".";position:absolute;left:0;top:1.4rem;font-size:1.25rem;font-weight:600;line-height:1.08;color:var(--ac)}.steps li:first-child::before{top:0}@media(min-width:1024px){.steps li::before{font-size:1.5rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 
 </style>
@@ -243,6 +244,8 @@ footer>.shell{padding-block:4rem 2.5rem}.fg{padding-block:0 3.5rem}
   <div class="vf rv" style="--y:12px;--d:200ms"><p>Standing comes from curiosity, contribution and completed work, not from mandatory attendance.</p><a class="pill o" href="#policies">How the club runs<b><svg class="i"><use href="#ar"/></svg></b></a></div></div>
 </div></section>
 
+<section aria-label="The club in numbers"><div class="shell"><div class="st rv" style="--y:40px;--s:.99"><h2 class="h2" data-lines>By the numbers</h2><p class="lead">The road from newcomer to Expert.</p><ul><li><b data-n="2000">2,000</b><p>Points to reach Expert</p></li><li><b data-n="4">4</b><p>Tiers of advancement</p></li><li><b data-n="3">3</b><p>Specialized engineering tracks</p></li><li><b data-n="400">400</b><p>Points for one real-world applied project</p></li></ul></div></div></section>
+
 <section id="advancement"><div class="shell sec">
   <div class="head ctr"><h2 class="h2" data-lines>Advancement</h2><p class="lead rv">Four tiers, earned by doing</p><p class="intro rv">Every member enters at 0 points and moves up by completing verified technical tasks, hackathons, community engagements and end-to-end projects. Open a tier to see its tasks.</p></div>
   <div class="base" id="base"><ul class="cards" id="tiers"></ul></div>
@@ -251,7 +254,7 @@ footer>.shell{padding-block:4rem 2.5rem}.fg{padding-block:0 3.5rem}
 
 <section class="exp" id="explorer"><div class="shell sec">
   <div class="head"><h2 class="h2" data-lines>The Explorer stage</h2><p class="lead rv">Context before tools</p><p class="intro rv">All newcomers begin together, before choosing any track. This stage builds the bigger picture first, so the choice at 500 points is an informed one.</p></div>
-  <ul class="eg"><li class="rv"><h3>What AI and ML actually are</h3><p>A clear line between traditional rule-based software, machine learning, deep learning and generative AI, without buzzwords.</p></li><li class="rv" style="--d:90ms"><h3>Why it exists, and where it is used</h3><p>Practical applications across healthcare, finance, search, manufacturing, agriculture and everyday software.</p></li><li class="rv" style="--d:180ms"><h3>Strengths and limits</h3><p>It excels at pattern discovery, scale and automation. It falls short on data bias, reliability and compute cost.</p></li></ul>
+  <ul class="eg"><li class="rv"><h3>What AI and ML actually are</h3><p>Develop an understanding of what AI, ML, Data Science actually are. Develop familiarity.</p></li><li class="rv" style="--d:90ms"><h3>Why it exists, and where it is used</h3><p>Practical applications across healthcare, finance, search, manufacturing, agriculture and everyday software. Understand why and how something came into existence. What are its uses, scope and viability in the real world?</p></li><li class="rv" style="--d:180ms"><h3>Strengths and limits</h3><p>Understand how it excels at pattern discovery, scale and automation while it falls short on data bias, reliability and compute cost.</p></li></ul>
   <div class="his rv"><h3>The overlooked history</h3><p>Past failures still shape today's engineering rules, so Explorers learn how the field got here.</p><ol><li>Early symbolic logic</li><li>Perceptrons</li><li>AI winters</li><li>Statistical learning</li><li>Deep learning breakthrough</li><li>Modern foundation models</li></ol></div>
 </div></section>
 
@@ -260,12 +263,10 @@ footer>.shell{padding-block:4rem 2.5rem}.fg{padding-block:0 3.5rem}
   <ul class="rows" id="trows"></ul>
 </div></section>
 
-<section id="workforces"><div class="shell sec wf" style="padding-top:0">
-  <div><h2 class="h2" data-lines>Workforces</h2><p class="lead rv" style="margin-top:.9rem">Peer-led teams on emerging paths</p><p class="intro rv">Alongside the three tracks, self-driven students can explore fast-moving AI domains through collaboration rather than weekly instructor-led classes.</p></div>
-  <ol class="steps"><li class="rv"><h3>Gather at least 5 members</h3><p>Any group with a common interest in an emerging AI path may petition to form an independent Workforce.</p></li><li class="rv"><h3>Prepare, then get tested</h3><p>Instead of weekly classes, you get a defined preparation window to study the path independently. The group is then tested on its foundational knowledge.</p></li><li class="rv"><h3>Meet in dedicated weekly slots</h3><p>Pass the readiness check and the Workforce gets its own weekly club slots to plan roadmaps, divide technical roles and teach one another.</p></li><li class="rv"><h3>Deliver a team project in about a month</h3><p>Once the team works together consistently, propose a self-selected project. A Club Expert approves it, and you deliver it within roughly one month.</p></li></ol>
+<section id="workforces"><div class="shell sec wf" style="padding-block:0">
+  <div><h2 class="h2" data-lines>Workforces</h2><p class="lead rv" style="margin-top:.9rem">Peer-led teams on emerging paths</p><p class="intro rv">Alongside the three tracks, self-driven students can explore fast-moving AI domains through collaboration with team members, intra group skill management and other team based skills developed through a team project.</p></div>
+  <ol class="steps"><li class="rv"><h3>Gather at least 5 members</h3><p>Any group with a common interest in an emerging AI path may petition to form an independent Workforce.</p></li><li class="rv"><h3>Prepare, then get tested</h3><p>You get a defined preparation window to study the path independently. The group is then tested on its foundational knowledge right under an expert's provision.</p></li><li class="rv"><h3>Meet in dedicated weekly slots</h3><p>Pass the readiness check and the Workforce gets its own weekly club slots to plan roadmaps, divide technical roles and teach one another, grow together for around 2 months to learn the field in depth.</p></li><li class="rv"><h3>Deliver a team project in about 3 months</h3><p>Once the team works together consistently, propose a self-selected project. A Club Expert approves it, and you deliver it within roughly three months.</p></li></ol>
 </div></section>
-
-<section aria-label="The club in numbers"><div class="shell"><div class="st rv" style="--y:40px;--s:.99"><h2 class="h2" data-lines>By the numbers</h2><p class="lead">The road from newcomer to Expert.</p><ul><li><b data-n="2000">2,000</b><p>Points to reach Expert</p></li><li><b data-n="4">4</b><p>Tiers of advancement</p></li><li><b data-n="3">3</b><p>Specialized engineering tracks</p></li><li><b data-n="400">400</b><p>Points for one real-world applied project</p></li></ul></div></div></section>
 
 <section id="policies"><div class="shell sec">
   <div class="head"><h2 class="h2" data-lines>Policies</h2><p class="lead rv">How the club runs</p></div>
