@@ -1,39 +1,84 @@
-import { useEffect, useRef } from 'react'
+import { useContext, useEffect, useRef } from 'react'
 import handLeft from '../assets/hand-left.webp'
 import handRight from '../assets/hand-right.webp'
-import { R } from '../lib'
+import { useClub } from '../hooks/useClub'
+import { Ready } from '../hooks/useReveal'
+import { ALL, DAYS, firstDay, free, nice, today } from '../lib/calendar'
+import { startHands } from '../lib/hands'
+import { RM } from '../lib/motion'
+import HashLink from './HashLink'
+import Icon, { Spark } from './Icon'
+import Reveal, { Lines } from './Reveal'
 
-// Two hands glide in on load, drift apart and off-screen on scroll, and return on scroll up
+const SPARK_START = RM ? undefined : { transform: 'scale(0)' }
+
+function nextFree() {
+  const day = DAYS.find((d) => d >= firstDay() && free(d, ALL))
+  return day ? `All four groups next free: ${day === today() ? 'today' : nice(day)}` : 'Club calendar'
+}
+
 export default function Hero() {
-  const hero = useRef(), hl = useRef(), hr = useRef()
+  const { openTier } = useClub()
+  const ready = useContext(Ready)
+  const hero = useRef(null)
+  const stage = useRef(null)
+  const left = useRef(null)
+  const right = useRef(null)
+  const canvas = useRef(null)
+  const spark = useRef(null)
 
   useEffect(() => {
-    let cur = innerWidth * 0.75, raf
-    const loop = () => {
-      const p = Math.min(1, scrollY / (hero.current.offsetHeight * 0.7)), tgt = p * innerWidth * 0.75
-      cur += (tgt - cur) * (R ? 1 : 0.05)
-      hl.current.style.transform = `translateX(${-cur}px) rotate(${p * -4}deg)`
-      hr.current.style.transform = `translateX(${cur}px) rotate(${p * 4}deg)`
-      raf = requestAnimationFrame(loop)
-    }
-    loop()
-    return () => cancelAnimationFrame(raf)
-  }, [])
+    if (!ready) return
+    startHands({
+      stage: stage.current,
+      cv: canvas.current,
+      im: [left.current, right.current],
+      spk: spark.current,
+      hero: hero.current,
+    })
+  }, [ready])
 
   return (
-    <div className="hero" id="top" ref={hero}>
-      <img className="hand l" id="hl" ref={hl} src={handLeft} alt="" />
-      <img className="hand r" id="hr" ref={hr} src={handRight} alt="" />
-      <div className="copy">
-        <h1>Where Machines Learn<br />– and So Do We</h1>
-        <p>AIML is a community for students exploring artificial intelligence and machine learning. Learn together, build real projects, and grow with every experiment.</p>
-        <a className="btn" href="#how">See How It Works</a>
+    <section className="hero" id="home" ref={hero}>
+      <div className="shell hg">
+        <div className="hl">
+          <Lines as="h1" hero text={['We build systems,', 'not just demos']} stagger={120} delay={250} />
+          <Reveal as="p" hero y={10} d={650}>
+            Making AI dependable in the real world. A club for curious, <span>self-driven</span> students who want to
+            explore deeper and experiment boldly.
+          </Reveal>
+          <Reveal className="cta" hero y={10} d={750}>
+            <button className="pill" onClick={() => openTier(0)}>
+              Start as an Explorer
+              <b>
+                <Icon name="arrow" />
+              </b>
+            </button>
+            <HashLink className="pill o n" to="calendar">
+              Club calendar
+            </HashLink>
+          </Reveal>
+        </div>
+        {/* the canvas draws the hands; the images are its source, and what shows with reduced motion */}
+        <div className={`stage${RM ? '' : ' cv'}`} ref={stage} aria-hidden="true">
+          <Reveal className="wm" hero y={20} d={300}>
+            AIML
+          </Reveal>
+          <img className="a" ref={left} src={handLeft} alt="" />
+          <img className="b" ref={right} src={handRight} alt="" />
+          <canvas ref={canvas} />
+          <span className="spark" ref={spark} style={SPARK_START}>
+            <Spark />
+          </span>
+        </div>
       </div>
-      <div className="rate">
-        Reviews 1,042{' '}
-        <span className="stars"><b>★</b><b>★</b><b>★</b><b>★</b><b>★</b></span>{' '}
-        Excellent Score
-      </div>
-    </div>
+      <Reveal className="bar" hero y={0} d={900}>
+        <div className="shell">
+          <span>Everyone starts at 0 points</span>
+          <HashLink to="calendar">{nextFree()}</HashLink>
+          <span>Scroll to explore ↓</span>
+        </div>
+      </Reveal>
+    </section>
   )
 }

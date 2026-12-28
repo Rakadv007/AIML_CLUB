@@ -1,36 +1,69 @@
-// The three engineering tracks
-export const TR = [
+// n name, short footer name, d description, ro roles, f Foundation syllabus, p Practitioner syllabus, pj project
+export const TRACKS = [
   {
-    "n": "AI Data & Retrieval Engineering",
-    "c": "#6fe0cf",
-    "g": "radial-gradient(circle at 30% 18%,#7be3d3 0,#1f8f86 45%,#0b3b3a 100%)",
-    "roles": [
-      "AI Data Engineer",
-      "Vector Database & Retrieval Architect"
+    n: 'AI Data & Retrieval Engineering',
+    short: 'Data & Retrieval',
+    d: 'Ingestion, embeddings, vector search and production RAG.',
+    ro: ['Data Engineer for AI', 'Vector Database & Retrieval Architect'],
+    f: [
+      'Automated ETL/ELT ingestion pipelines',
+      'Data cleaning, schema validation and PII scrubbing',
+      'Recursive and semantic document chunking',
+      'Dense embedding generation',
+      'Vector indexing algorithms (HNSW, IVF) in Qdrant, Milvus and pgvector',
+      'Hybrid retrieval: BM25, dense vectors and metadata filtering',
     ],
-    "core": "Data lifecycles, cleaning pipelines, vector representations, similarity metrics, and point-in-time feature pipelines.",
-    "cur": "Structured and unstructured data ingestion, chunking, embedding pipelines, vector indexing, retrieval quality, and latency optimization."
+    p: [
+      'High-throughput streaming ingestion',
+      'Index freshness and incremental updates',
+      'Retrieval recall vs. p99 latency optimization',
+      'Multi-source knowledge graphs',
+      'Production RAG context architecture',
+    ],
+    pj: 'Applied Retrieval Project',
   },
   {
-    "n": "Production AI & MLOps Engineering",
-    "c": "#7aa8ff",
-    "g": "radial-gradient(circle at 30% 18%,#8ab8ff 0,#2f6fe0 45%,#10285e 100%)",
-    "roles": [
-      "MLOps / LLMOps Engineer",
-      "AI Application Engineer"
+    n: 'Production AI & MLOps Engineering',
+    short: 'Production & MLOps',
+    d: 'Serving, packaging, tracking and shipping AI services.',
+    ro: ['LLMOps / MLOps Engineer', 'Full-Stack AI Application Engineer'],
+    f: [
+      'Asynchronous FastAPI service design',
+      'Token streaming and context-window management',
+      'Structured output validation',
+      'Docker containerization',
+      'Model packaging and inference runtimes (ONNX Runtime, vLLM)',
+      'Experiment tracking and model/prompt registries (MLflow)',
     ],
-    "core": "Software engineering fundamentals, API serving, containerization, latency and throughput tracking, and CI/CD lifecycles.",
-    "cur": "Packaging models into deployable services, asynchronous inference, versioning, rollbacks, and production observability."
+    p: [
+      'CI/CD automation for AI services',
+      'Latency vs. batch throughput tuning',
+      'Live telemetry and request tracing',
+      'Token and compute cost visibility',
+      'Automated rollback strategies',
+    ],
+    pj: 'Production AI Service Project',
   },
   {
-    "n": "AI Quality, Evaluation & Drift Governance",
-    "c": "#e87fbd",
-    "g": "radial-gradient(circle at 30% 18%,#f3a1cf 0,#b43c86 45%,#40122f 100%)",
-    "roles": [
-      "AI Evaluation & Quality Engineer",
-      "Reliability & Drift Monitoring Specialist"
+    n: 'AI Quality, Evaluation & Drift Governance',
+    short: 'Quality & Drift',
+    d: 'Evaluation harnesses, calibration, guardrails and drift.',
+    ro: ['AI Evaluation & Quality Engineer', 'AI Reliability & Monitoring Specialist'],
+    f: [
+      'Statistical hypothesis testing, confidence intervals and bootstrap resampling',
+      'Failure taxonomy design',
+      'Golden dataset curation',
+      'Deterministic and LLM-as-a-Judge evaluation harnesses (Ragas, DeepEval, Promptfoo)',
+      'Probability calibration and regression testing',
     ],
-    "core": "Statistical hypothesis testing, error analysis, validation discipline, probability calibration, and drift detection.",
-    "cur": "Automated regression suites, benchmark datasets, statistical model comparison, and production data and concept drift gates."
-  }
+    p: [
+      'Production drift monitoring: input data drift, embedding shift, concept drift',
+      'Hallucination and safety guardrails',
+      'Automated CI/CD evaluation gates',
+      'Reliability auditing',
+    ],
+    pj: 'Evaluation & Drift Governance Project',
+  },
 ]
+
+export const TBD = 'The individual tasks are still to be defined by the club.'

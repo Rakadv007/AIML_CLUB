@@ -1,18 +1,34 @@
+import Reveal, { Lines } from './Reveal'
+
 const POLICIES = [
-  ['Policy 1', 'Supervised Execution & Responsible AI Use', 'All club-related tasks must be completed in the presence of Experts or Guides. AI tools must only be used to reduce effort on tasks a member already understands and is capable of doing, never to execute tasks the member does not understand.'],
-  ['Policy 2', 'Learning-Driven Culture', 'The club exists strictly for learning, sharing ideas, and building through tasks. Unlike academic classes, it is not oriented around mandatory attendance.'],
-  ['Policy 3', 'Time Fairness', 'The most important club meetings, sessions or activities that require most of the members or many students must be attempted to be done during college hours, i.e. 7:10 to 5:30, as it gives a fair opportunity for all students to attend them, including the day scholars.'],
+  [
+    'Supervised work, responsible AI use',
+    'All club-related tasks are performed in the presence of Club Experts or Guides. AI tools may speed up and ease work you can already do independently. They are never a substitute for concepts or tasks you do not understand.',
+  ],
+  [
+    'Learning first, not attendance driven',
+    'The club exists for active learning, exchanging ideas and building real systems. Unlike traditional classes, standing and progression are governed by curiosity, contribution and completed work.',
+  ],
 ]
 
 export default function Policies() {
   return (
-    <section className="sec" id="policies">
-      <p className="kk">Club policies</p>
-      <h2>How the club runs</h2>
-      <div className="three pol">
-        {POLICIES.map(([n, t, d]) => (
-          <div className="tb" key={n}><small>{n}</small><h3>{t}</h3><p>{d}</p></div>
-        ))}
+    <section id="policies">
+      <div className="shell sec">
+        <div className="head">
+          <Lines className="h2" text="Policies" />
+          <Reveal as="p" className="lead">
+            How the club runs
+          </Reveal>
+        </div>
+        <ul className="pol">
+          {POLICIES.map(([title, text], i) => (
+            <Reveal as="li" key={title} d={i * 90}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   )
