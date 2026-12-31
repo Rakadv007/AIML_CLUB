@@ -17,11 +17,11 @@ function Network() {
       {LAYERS.slice(0, -1).flatMap(([x, ys], i) =>
         ys.flatMap((a) =>
           LAYERS[i + 1][1].map((b) => (
-            <path key={`${x},${a},${b}`} d={`M${x} ${a}L${LAYERS[i + 1][0]} ${b}`} stroke="#111" strokeOpacity=".1" />
+            <path key={`${x},${a},${b}`} d={`M${x} ${a}L${LAYERS[i + 1][0]} ${b}`} stroke="#0b1e30" strokeOpacity=".1" />
           )),
         ),
       )}
-      <path d="M24 110L96 82L168 138L240 80" stroke="#b15f2c" strokeWidth="1.6" />
+      <path d="M24 110L96 82L168 138L240 80" stroke="#c11720" strokeWidth="1.6" />
       {LAYERS.flatMap(([x, ys]) =>
         ys.map((y) => {
           const on = LIT.includes(`${x},${y}`)
@@ -31,8 +31,8 @@ function Network() {
               cx={x}
               cy={y}
               r="8"
-              fill={on ? '#b15f2c' : '#fff'}
-              stroke={on ? '#b15f2c' : '#c4c3c0'}
+              fill={on ? '#c11720' : '#f8f1e2'}
+              stroke={on ? '#c11720' : '#cfc4ad'}
             />
           )
         }),

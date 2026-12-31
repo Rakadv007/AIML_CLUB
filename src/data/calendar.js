@@ -46,4 +46,4 @@ export const GR = [
   ['2P', '2nd year PBL'],
 ]
 export const ST = { F: 'Free', H: 'Holiday, end-sem or break', L: 'Lab exam', S: 'Sem-in or mid-term' }
-export const CO = { F: '#fff', H: 'var(--H)', L: 'var(--L)', S: 'var(--S)' }
+export const CO = { F: '#f8f1e2', H: 'var(--H)', L: 'var(--L)', S: 'var(--S)' }

@@ -62,7 +62,7 @@ export const label = (s, who) =>
 // Class and colours of one four-part day square
 export const dayClass = (s, who) => `q${free(s, who) ? ' ok' : ''}${s === today() ? ' td' : ''}`
 export const dayColours = (s, who) =>
-  Object.fromEntries(['--a', '--b', '--cc', '--dd'].map((v, i) => [v, who.has(i) ? CO[CAL[s][i]] : '#d9d8d5']))
+  Object.fromEntries(['--a', '--b', '--cc', '--dd'].map((v, i) => [v, who.has(i) ? CO[CAL[s][i]] : '#ddd3bf']))
 
 // Runs of consecutive free days, from today on
 export function freeRuns(who) {

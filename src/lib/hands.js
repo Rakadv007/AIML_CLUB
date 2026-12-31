@@ -44,7 +44,7 @@ export function startHands({ stage, cv, im, spk, hero }) {
       c = mk(w, h),
       g = c.getContext('2d'),
       nodes = []
-    g.fillStyle = '#141210'
+    g.fillStyle = '#0b1e30'
     for (let y = 0; y < ny; y++)
       for (let x = 0; x < nx; x++) {
         const i = (y * nx + x) * 4
@@ -58,7 +58,7 @@ export function startHands({ stage, cv, im, spk, hero }) {
         g.fill()
         if ((x * 7 + y * 13) % 29 === 0) nodes.push([px, py])
       }
-    g.strokeStyle = g.fillStyle = '#b15f2c'
+    g.strokeStyle = g.fillStyle = '#c11720'
     g.lineWidth = 1.3 * k
     nodes.forEach((n, i) => {
       nodes
@@ -109,9 +109,9 @@ export function startHands({ stage, cv, im, spk, hero }) {
     brush = mk(D, D)
     const b = brush.getContext('2d'),
       g = b.createRadialGradient(D / 2, D / 2, 0, D / 2, D / 2, D / 2)
-    g.addColorStop(0, '#fff')
-    g.addColorStop(0.55, 'rgba(255,255,255,.82)')
-    g.addColorStop(1, 'rgba(255,255,255,0)')
+    g.addColorStop(0, '#f8f1e2')
+    g.addColorStop(0.55, 'rgba(248, 241, 226,.82)')
+    g.addColorStop(1, 'rgba(248, 241, 226,0)')
     b.fillStyle = g
     b.fillRect(0, 0, D, D)
     if (cur === null) cur = W * 0.75

@@ -71,7 +71,7 @@ function Month({ cal, onMove, onPick }) {
             onClick={() => onPick(d)}
           >
             {GR.map(([name], j) => (
-              <u key={name} style={{ '--t': who.has(j) && CAL[d][j] !== 'F' ? '#fff' : 'rgba(17,17,17,.62)' }}>
+              <u key={name} style={{ '--t': who.has(j) && CAL[d][j] !== 'F' ? '#f8f1e2' : 'rgba(11, 30, 48,.62)' }}>
                 {name}
               </u>
             ))}
@@ -195,7 +195,7 @@ function Key({ all }) {
         </span>
       ))}
       <span>
-        <i className="g" style={{ '--k': '#fff' }} />
+        <i className="g" style={{ '--k': '#f8f1e2' }} />
         <span>{all ? 'All four groups free' : 'Everyone selected is free'}</span>
       </span>
     </div>
